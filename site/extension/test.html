@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Embed test - Album Library Player</title>
+    <style>
+      body { margin: 0; padding: 16px; background: #0d0d10; color: #e6e6e6; font: 14px/1.5 system-ui, sans-serif; }
+      h1 { font-size: 18px; } h2 { font-size: 14px; margin: 18px 0 6px; color: #9ecbff; }
+      .row { display: flex; gap: 14px; flex-wrap: wrap; }
+      .cell { flex: 1 1 380px; min-width: 320px; }
+      iframe { width: 100%; aspect-ratio: 16/9; border: 1px solid #333; border-radius: 8px; background: #000; }
+      input { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #444; background: #16161a; color: #eee; box-sizing: border-box; }
+      button { background: #1f6feb; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-size: 13px; cursor: pointer; margin: 6px 6px 6px 0; }
+      button.secondary { background: #2a2a2e; border: 1px solid #444; }
+      .note { color: #9a9a9a; font-size: 12px; }
+      #status { font-size: 13px; white-space: pre-wrap; background: #16161a; border: 1px solid #2a2a2e; border-radius: 8px; padding: 10px; margin-top: 10px; }
+      .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+      .ok { background: #12451f; color: #7ee2a8; } .bad { background: #4a1416; color: #ffb3ad; }
+    </style>
+  </head>
+  <body>
+    <h1>Embed / download test page <span class="badge" id="sess">checking session…</span></h1>
+    <p class="note">
+      Left: embed inside this page (works only when the cookie bridge is active -
+      without the extension you get "Forbidden: Playback ticket ... invalid session").
+      Right: same player opened top-level for comparison. Paste any embed/watch URL
+      or bare video id to test another one.
+    </p>
+
+    <input id="url" placeholder="https://anonmp4.art/embed/XXXXXXXX or a bare id" />
+    <div>
+      <button id="load">Load in both players</button>
+      <button id="dl" class="secondary">Download this video (direct)</button>
+      <button id="resolve" class="secondary">Show resolved sources</button>
+      <button id="prime" class="secondary">Prime session</button>
+    </div>
+
+    <div class="row">
+      <div class="cell">
+        <h2>1. Embedded (iframe - the thing we are fixing)</h2>
+        <iframe id="f1" allow="autoplay; fullscreen; encrypted-media" allowfullscreen src="about:blank"></iframe>
+      </div>
+      <div class="cell">
+        <h2>2. Top-level (control - always works)</h2>
+        <iframe id="f2" allow="autoplay; fullscreen; encrypted-media" allowfullscreen src="about:blank"></iframe>
+      </div>
+    </div>
+
+    <h2>Status</h2>
+    <div id="status">…</div>
+
+    <script src="test.js"></script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Album Library Player (local test)",
+  "version": "0.2.6",
+  "description": "LOCAL TEST BUILD - inline embeds, direct downloads, thumbnail rotation. Do not publish.",
+  "permissions": [
+    "declarativeNetRequest",
+    "cookies",
+    "storage",
+    "downloads",
+    "scripting"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": { "scripts": ["stitch.js", "background.js"] },
+  "action": { "default_popup": "popup.html", "default_title": "Album Library Player" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js", "content-thumbs.js", "content-fileditch.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.anonmp4.art/*", "https://anonmp4.art/*"],
+      "js": ["frame-watch.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://*.anonmp4.art/*", "https://anonmp4.art/*"],
+      "js": ["resolve-sniff.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "album-library-player@local",
+      "strict_min_version": "128.0"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+# ---------------------------------------------------------------
+# Never upload these. They belong to one computer, not to the code.
+# ---------------------------------------------------------------
+
+# helper programs downloaded by "npm install"
+node_modules/
+
+# secret keys and the owner fingerprint file
+site/owner-private/
+site/.dev.vars
+
+# the local database copy and Cloudflare's working files
+site/.wrangler/
+
+# personal backups of the database
+site/backups/
+
+# other secret files
+site/.env
+site/.env.local
+
+# Freebuff Desktop's own chat markers
+.freebuff/
+
+# ---------------------------------------------------------------
+# Junk that can appear on any computer
+# ---------------------------------------------------------------
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,645 @@
+/* Album Library - dark, modern, mobile-first. Tested down to 360px width. */
+
+:root {
+  --bg: #0b0d12;
+  --bg-2: #12151d;
+  --bg-3: #1a1e29;
+  --line: #262b38;
+  --text: #e7eaf3;
+  --muted: #98a0b3;
+  --accent: #6d8cff;
+  --accent-2: #22c58b;
+  --danger: #ff5c72;
+  --warn: #ffb020;
+  --radius: 12px;
+  --shadow: 0 8px 30px rgba(0, 0, 0, .35);
+  --max: 1140px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Popup player lightbox: the page dims behind the playing popup and a click
+   anywhere "outside" closes it (owner, 2026-10-31). */
+#player-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background: rgba(6, 8, 12, .74);
+  cursor: pointer;
+}
+img { max-width: 100%; display: block; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .5em; }
+h1 { font-size: 1.25rem; }
+h2 { font-size: 1.08rem; }
+h3 { font-size: .95rem; }
+p { margin: 0 0 .6em; }
+small { color: var(--muted); }
+code { background: var(--bg-3); padding: 1px 5px; border-radius: 5px; font-size: .9em; }
+
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 14px; }
+.muted { color: var(--muted); }
+.center { text-align: center; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.row.between { justify-content: space-between; }
+.grow { flex: 1 1 auto; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.hide { display: none !important; }
+.mt { margin-top: 10px; }
+.mb { margin-bottom: 10px; }
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(11, 13, 18, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .bar { display: flex; align-items: center; gap: 10px; height: 56px; }
+.brand { font-weight: 700; color: var(--text); font-size: 1.05rem; white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.brand span { color: var(--accent); }
+.nav { display: flex; gap: 4px; align-items: center; }
+.nav a {
+  color: var(--muted); padding: 7px 10px; border-radius: 9px; font-size: .92rem; white-space: nowrap;
+}
+.nav a:hover { background: var(--bg-3); color: var(--text); text-decoration: none; }
+.nav a.active { color: var(--text); background: var(--bg-3); }
+.nav .badge {
+  background: var(--danger); color: #fff; border-radius: 999px; font-size: .68rem;
+  padding: 1px 6px; margin-left: 4px; vertical-align: middle;
+}
+/* The ONE search box (owner rule): visible on every screen size. */
+.header-search { flex: 1 1 auto; min-width: 0; display: block; }
+.header-search input { padding: 8px 10px; font-size: .88rem; }
+.header-actions { display: flex; gap: 6px; align-items: center; margin-left: auto; }
+.menu-btn {
+  background: var(--bg-3); border: 1px solid var(--line); color: var(--text);
+  border-radius: 9px; width: 38px; height: 38px; font-size: 1.05rem; cursor: pointer;
+}
+@media (min-width: 860px) {
+  .menu-btn { display: none; }
+}
+@media (max-width: 859px) {
+  .header-search input { padding: 7px 8px; font-size: .82rem; }
+  .brand { max-width: 32%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav {
+    display: none; position: absolute; left: 0; right: 0; top: 56px;
+    background: var(--bg-2); border-bottom: 1px solid var(--line);
+    flex-direction: column; align-items: stretch; padding: 8px; gap: 2px;
+  }
+  .nav.open { display: flex; }
+  .nav a { padding: 12px; font-size: 1rem; }
+}
+
+/* ---------- controls ---------- */
+input, select, textarea {
+  width: 100%; background: var(--bg-3); color: var(--text);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+  font: inherit; outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+label { display: block; font-size: .82rem; color: var(--muted); margin: 8px 0 4px; }
+textarea { min-height: 80px; resize: vertical; }
+input[type="checkbox"], input[type="radio"] { width: auto; transform: scale(1.15); margin-right: 8px; }
+.field-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.field-row > * { flex: 1 1 180px; min-width: 0; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--accent); color: #08101f; border: none; border-radius: 8px;
+  padding: 8px 13px; font: inherit; font-weight: 600; cursor: pointer; min-height: 38px;
+}
+.btn:hover { filter: brightness(1.08); text-decoration: none; }
+.btn[disabled] { opacity: .55; cursor: not-allowed; }
+.btn.secondary { background: var(--bg-3); color: var(--text); border: 1px solid var(--line); }
+.btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.btn.danger { background: var(--danger); color: #fff; }
+.btn.success { background: var(--accent-2); color: #06231a; }
+.btn.sm { padding: 5px 9px; min-height: 30px; font-size: .82rem; font-weight: 500; }
+.btn.block { width: 100%; }
+
+/* ---------- cards / layout ---------- */
+.card {
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 12px; margin-bottom: 10px;
+}
+.card h2, .card h3 { margin-top: 0; }
+.grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.grid.wide { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+@media (min-width: 760px) { .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; } }
+
+.video-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.video-card .thumb {
+  position: relative; aspect-ratio: 16 / 9; background: #05070c;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.video-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.video-card .thumb .ph { color: #333a4b; font-size: 1.6rem; }
+.video-card .body { padding: 9px 10px 11px; }
+.video-card .title {
+  font-size: .92rem; font-weight: 600; color: var(--text);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  word-break: break-word;
+}
+.video-card .meta { font-size: .78rem; color: var(--muted); margin-top: 4px; }
+.video-card a { color: inherit; }
+.video-card a:hover { text-decoration: none; }
+/* folder / username under a card are links (owner rule 2026-10-30) but must
+   still read as meta text: a dotted underline, solid on hover */
+.video-card .meta a { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; }
+.video-card .meta a:hover { text-decoration-style: solid; }
+
+/* ---------- file list: square tiles where a thumbnail exists, rows where not
+   (owner rule 2026-10-30: "change video icons from row to square only if there
+   are thumbnails, otherwise don't"). Rows always span the full width. ---------- */
+.file-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.file-row {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 10px 12px;
+}
+.file-tile {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden;
+}
+.file-tile .tile-thumb {
+  position: relative; aspect-ratio: 1 / 1; background: #05070c;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.file-tile .tile-thumb > a { display: block; width: 100%; height: 100%; }
+.file-tile .tile-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.file-tile .tile-thumb .pick {
+  position: absolute; top: 6px; left: 6px; z-index: 2;
+  display: flex; align-items: center; padding: 3px;
+  background: rgba(5, 7, 12, .6); border-radius: 6px;
+}
+.file-tile .tile-thumb .pick input { width: 17px; height: 17px; }
+.file-tile .file-main { padding: 8px 10px 2px; min-width: 0; }
+.file-tile .file-title { line-height: 1.3; max-height: 2.6em; }
+.file-tile .tile-link { color: inherit; display: block; }
+.file-tile .tile-link:hover { text-decoration: none; }
+.file-tile .file-actions {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 6px 10px 10px; margin-top: auto;
+}
+.file-row .pick { display: flex; align-items: center; flex: 0 0 auto; }
+.file-row .pick input { width: 18px; height: 18px; }
+.file-row .file-main { flex: 1 1 auto; min-width: 0; }
+.file-row .file-title {
+  font-weight: 600; font-size: .95rem; word-break: break-word;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.file-row .file-meta { font-size: .78rem; margin-top: 3px; }
+.file-row .file-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.dot-wrap { position: relative; }
+.dots {
+  background: transparent; border: 1px solid var(--line); color: var(--muted);
+  border-radius: 8px; width: 34px; height: 34px; font-size: 1.1rem; line-height: 1;
+  cursor: pointer;
+}
+.dots:hover { color: var(--text); border-color: var(--accent); }
+.dot-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 40;
+  min-width: 190px; background: var(--bg-3); border: 1px solid var(--line);
+  border-radius: 10px; padding: 6px; box-shadow: 0 14px 34px rgba(0, 0, 0, .45);
+}
+.dot-item {
+  display: block; width: 100%; text-align: left; background: transparent;
+  border: 0; color: var(--text); padding: 9px 10px; border-radius: 7px;
+  font-size: .9rem; cursor: pointer;
+}
+.dot-item:hover { background: var(--bg-2); }
+@media (max-width: 560px) {
+  .file-row { flex-wrap: wrap; }
+  .file-row .file-main { flex: 1 1 100%; order: 2; }
+  .file-row .file-actions { order: 3; width: 100%; justify-content: flex-end; }
+  .file-row .pick { order: 1; }
+}
+
+.album-card {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px; display: block; color: var(--text);
+}
+.album-card:hover { border-color: var(--accent); text-decoration: none; }
+.album-card .name { font-weight: 650; word-break: break-word; }
+.album-card .type {
+  font-size: .7rem; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--muted); border: 1px solid var(--line); padding: 1px 6px; border-radius: 999px;
+}
+
+.pill {
+  display: inline-block; font-size: .74rem; padding: 2px 8px; border-radius: 999px;
+  background: var(--bg-3); border: 1px solid var(--line); color: var(--muted);
+}
+.tag-pill {
+  display: inline-block; font-size: .68rem; padding: 1px 6px; border-radius: 999px;
+  background: rgba(109, 140, 255, .12); color: var(--accent); text-decoration: none;
+  margin-right: 3px; margin-top: 2px;
+}
+.tag-pill:hover { background: rgba(109, 140, 255, .22); }
+.tag-list { display: inline-flex; flex-wrap: wrap; align-items: center; }
+.pill.ok { color: var(--accent-2); border-color: rgba(34, 197, 139, .4); }
+.pill.warn { color: var(--warn); border-color: rgba(255, 176, 32, .4); }
+.pill.danger { color: var(--danger); border-color: rgba(255, 92, 114, .4); }
+.pill.accent { color: var(--accent); border-color: rgba(109, 140, 255, .45); }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; background: var(--bg-3); position: sticky; top: 0; }
+tr:last-child td { border-bottom: none; }
+
+/* ---------- states ---------- */
+.state { padding: 40px 16px; text-align: center; color: var(--muted); }
+.state .big { font-size: 2.2rem; margin-bottom: 8px; }
+.spinner {
+  width: 26px; height: 26px; border: 3px solid var(--line); border-top-color: var(--accent);
+  border-radius: 50%; animation: spin .8s linear infinite; margin: 0 auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.alert { border-radius: 10px; padding: 11px 13px; font-size: .92rem; margin: 10px 0; border: 1px solid; }
+.alert.error { background: rgba(255, 92, 114, .1); border-color: rgba(255, 92, 114, .4); color: #ffb9c3; }
+.alert.success { background: rgba(34, 197, 139, .1); border-color: rgba(34, 197, 139, .4); color: #a6f0d3; }
+.alert.info { background: rgba(109, 140, 255, .1); border-color: rgba(109, 140, 255, .35); color: #c3d0ff; }
+.alert.warn { background: rgba(255, 176, 32, .1); border-color: rgba(255, 176, 32, .4); color: #ffd999; }
+
+/* ---------- modal / toast ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, .65); z-index: 90;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.modal {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px;
+  width: 100%; max-width: 480px; max-height: 84vh; overflow: auto; padding: 14px;
+  box-shadow: var(--shadow);
+}
+.modal h3 { margin-top: 0; }
+.modal .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+
+#toasts { position: fixed; left: 12px; right: 12px; bottom: 14px; z-index: 120; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  background: var(--bg-3); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  padding: 11px 13px; border-radius: 10px; font-size: .9rem; box-shadow: var(--shadow);
+}
+.toast.error { border-left-color: var(--danger); }
+.toast.success { border-left-color: var(--accent-2); }
+
+/* ---------- pagination ---------- */
+.pager { display: flex; gap: 6px; align-items: center; justify-content: center; margin: 12px 0; flex-wrap: wrap; }
+
+/* ---------- upload manager ---------- */
+/* One long name+size row per file - the row itself is the progress bar:
+   plain while queued, light green once uploading, a dark green fill grows
+   from the left with the bytes, fully green = done, fully red = failed. */
+.upload-item {
+  position: relative; overflow: hidden;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px;
+}
+.upload-item .name { font-size: .88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.upload-item .size { font-size: .8rem; color: var(--muted); flex: 0 0 auto; }
+.upload-item > .row { position: relative; z-index: 1; flex-wrap: nowrap; }
+.upload-item > .row > button, .upload-item > .row > a { flex: 0 0 auto; }
+.upload-item.filling { background: rgba(34, 197, 139, .14); border-color: rgba(34, 197, 139, .35); }
+.upload-item .fill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0; z-index: 0;
+  background: rgba(34, 197, 139, .6); transition: width .2s;
+}
+.upload-item.done { background: rgba(34, 197, 139, .5); border-color: rgba(34, 197, 139, .65); }
+.upload-item.failed { background: rgba(255, 92, 114, .55); border-color: rgba(255, 92, 114, .7); }
+/* The failure reason prints ON the red row itself - a hover-only tooltip is
+   invisible on touch, so a failed upload looked like an error with no message. */
+.upload-error {
+  position: relative; z-index: 1;
+  margin-top: 5px; font-size: .78rem; line-height: 1.35;
+  color: #ffe3e8; word-break: break-word;
+}
+
+/* ---------- player ---------- */
+.player { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius); overflow: hidden; }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- rules corner button ---------- */
+#rules-fab {
+  position: fixed; right: 14px; bottom: 14px; z-index: 50;
+  background: var(--bg-3); color: var(--text); border: 1px solid var(--line);
+  border-radius: 999px; padding: 10px 15px; font: inherit; font-size: .86rem; cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- maintenance ---------- */
+#maintenance {
+  position: fixed; inset: 0; z-index: 200; background: var(--bg);
+  display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px;
+}
+
+/* ---------- steps / tabs ---------- */
+.tabs { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+.tabs button {
+  background: var(--bg-3); border: 1px solid var(--line); color: var(--muted);
+  padding: 6px 11px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .82rem; white-space: nowrap;
+}
+.tabs button.active { background: var(--accent); color: #08101f; border-color: var(--accent); font-weight: 600; }
+
+.kbd { background: var(--bg-3); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: .85em; }
+.notice-item { border-left: 3px solid var(--accent); padding-left: 12px; margin-bottom: 14px; }
+.notice-item.pinned { border-left-color: var(--warn); }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85rem; word-break: break-all; }
+.copyable { display: flex; gap: 8px; align-items: center; }
+.copyable input { font-family: ui-monospace, monospace; }
+
+footer.site-footer {
+  border-top: 1px solid var(--line); color: var(--muted);
+  padding: 14px 0 20px; margin-top: 16px; font-size: .82rem;
+}
+footer.site-footer a { color: var(--muted); }
+
+::selection { background: rgba(109, 140, 255, .35); }
+
+/* ---------- destination picker: type to filter, then pick ---------- */
+.picker { display: flex; flex-direction: column; gap: 8px; }
+.picker input, .picker select { margin: 0; }
+.dest-field { flex: 1 1 280px; min-width: 0; }
+.dest-field label { margin-top: 0; }
+/* Destination FILE MANAGER (owner rule 2026-10-30): breadcrumb + folder list
+   + "Upload here" / "+ New folder" - like a desktop file manager. The list
+   scrolls inside itself so the page never does. */
+.dest-fm { margin-top: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-3); overflow: hidden; }
+.dest-crumb {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px;
+  padding: 6px 8px; border-bottom: 1px solid var(--line); font-size: .82rem;
+}
+.dest-crumb .crumb {
+  background: transparent; border: 0; color: var(--muted); padding: 2px 5px;
+  border-radius: 6px; cursor: pointer; font-size: .82rem;
+  max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.dest-crumb .crumb:hover { color: var(--text); background: var(--bg-2); }
+.dest-crumb .crumb.here { color: var(--text); font-weight: 650; cursor: default; }
+.dest-crumb .crumb.here:hover { background: transparent; }
+.dest-crumb .crumb-sep { color: var(--muted); }
+.dest-search-row { padding: 5px 8px 0; }
+.dest-search {
+  width: 100%; box-sizing: border-box;
+  background: var(--bg-2); border: 1px solid var(--line); color: var(--text);
+  border-radius: 8px; padding: 6px 9px; font-size: .85rem;
+}
+.dest-search:focus { outline: none; border-color: var(--accent); }
+.dest-search::placeholder { color: var(--muted); }
+.dest-rows { max-height: 158px; overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.dest-row { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 8px; }
+.dest-row:hover { background: var(--bg-2); }
+.dest-row .dest-name {
+  flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 7px;
+  background: transparent; border: 0; color: var(--text); cursor: pointer;
+  padding: 3px 4px; text-align: left; font-size: .9rem;
+}
+.dest-row .dest-name:hover .dest-label { text-decoration: underline; }
+.dest-row .dest-ico { flex: 0 0 auto; font-size: .95rem; }
+.dest-row .dest-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dest-row .dest-count { flex: 0 0 auto; font-size: .72rem; }
+.dest-toolbar { display: flex; gap: 8px; padding: 6px 8px; border-top: 1px solid var(--line); }
+.dest-hint { padding: 0 8px 7px; font-size: .78rem; }
+
+/* ---------- share folder: the chosen files as long rows ---------- */
+.share-rows {
+  display: flex; flex-direction: column; gap: 8px;
+  max-height: 44vh; overflow: auto; padding-right: 4px; margin-bottom: 10px;
+}
+.share-row {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg-3); border: 1px solid var(--line); border-radius: 10px;
+  padding: 9px 11px;
+}
+.share-row .file-title { font-weight: 600; font-size: .92rem; word-break: break-word; }
+.share-row .file-meta { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+
+/* ---------- dashboard summary ---------- */
+.stat-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.stat-cell {
+  background: var(--bg-3); border: 1px solid var(--line); border-radius: 12px; padding: 12px 13px;
+}
+.stat-value { font-size: 1.35rem; font-weight: 700; word-break: break-word; }
+.stat-label { font-size: .78rem; color: var(--muted); margin-top: 3px; }
+.activity { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.activity h3 { margin: 0 0 8px; font-size: .95rem; }
+.activity-row {
+  display: flex; gap: 10px; align-items: baseline; justify-content: space-between;
+  padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: .88rem;
+}
+.activity-row:last-child { border-bottom: none; }
+/* ---------------------------------------------------------------------------
+   Upload & guest-upload pages (owner rule, 2026-10-29, layout 2026-10-30):
+   THREE columns like the owner's reference image - upload controls on the
+   left, one big dashed drop zone in the middle, the three status cards
+   (Uploading / Completed / Errors) on the right. The PAGE never scrolls;
+   every column scrolls inside itself, expanded or folded.
+--------------------------------------------------------------------------- */
+body[data-page="upload"], body[data-page="guest"] {
+  display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden;
+}
+body[data-page="upload"] [data-nav], body[data-page="guest"] [data-nav] { flex: 0 0 auto; }
+body[data-page="upload"] [data-footer], body[data-page="guest"] [data-footer] { display: none; }
+body[data-page="upload"] main, body[data-page="guest"] main {
+  flex: 1 1 auto; min-height: 0; overflow: hidden;
+  display: flex; flex-direction: column; padding-top: 10px;
+}
+body[data-page="upload"] #view, body[data-page="guest"] #view {
+  flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
+}
+body[data-page="upload"] .card, body[data-page="guest"] .card { padding: 10px 12px; margin-bottom: 10px; }
+body[data-page="upload"] h1, body[data-page="guest"] h1 { font-size: 1.12rem; margin-bottom: 4px; }
+body[data-page="upload"] .state, body[data-page="guest"] .state { padding: 14px 10px; }
+
+/* The upload page runs FULL WIDTH, flush left (owner rule, 2026-10-30):
+   no centred 1140px gutter - the columns use the whole window. */
+body[data-page="upload"] main.wrap,
+body[data-page="guest"] main.wrap { max-width: none; margin: 0; padding: 0 14px; }
+
+/* the three-column grid (owner's reference image, proportions per owner:
+   the status sidebars get the largest share so TWO videos' progress fits
+   side by side) */
+.upload-grid {
+  flex: 1 1 auto; min-height: 0;
+  display: grid; gap: 10px;
+  /* Owner, 2026-10-31: the status boxes were too narrow to read - the drop
+     zone gives up width to them (they are the reason the page exists). */
+  grid-template-columns: minmax(230px, .9fr) minmax(0, 1.15fr) minmax(430px, 2.95fr);
+  /* The row MUST be capped at the container. An implicit `auto` row grows to
+     the content (with many queued files the columns become taller than the
+     whole queue), `main` then clips the overflow, and the status boxes end up
+     as tall as their content - so they can never scroll and everything piles
+     into one clipped mess (owner, 2026-10-31: "the boxes should be slidable
+     and not just fit everything in one place"). minmax(0, 1fr) makes the
+     height chain deterministic in every engine instead of relying on how a
+     given browser resolves the implicit row. */
+  grid-template-rows: minmax(0, 1fr);
+}
+.upload-col { display: flex; flex-direction: column; gap: 10px; min-height: 0; min-width: 0; }
+body[data-page="upload"] .upload-col > .card,
+body[data-page="guest"] .upload-col > .card { margin-bottom: 0; }
+/* left: the controls card scrolls itself, the share bar keeps its place */
+.upload-left .upload-controls { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.upload-left #share-panel { flex: 0 0 auto; max-height: 42%; overflow-y: auto; }
+.upload-left #recovery-section { flex: 0 0 auto; max-height: 40%; overflow-y: auto; }
+/* middle: the big dashed drop zone fills the column */
+.drop-card {
+  flex: 1 1 auto; min-height: 0; cursor: pointer; text-align: center;
+  border-style: dashed; border-color: var(--accent);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.drop-card:hover, .drop-card:focus-within { background: rgba(109, 140, 255, .07); }
+/* right: TWO halves - left = the live Uploading queue (never collapsible),
+   right = Completed + Errors stacked, each collapsible */
+.status-col { min-height: 0; }
+#queue {
+  flex: 1 1 auto; min-height: 0; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* Cap the row at the container: without this the auto row grows with the
+     content, the cards overflow and get CLIPPED - so the queue-body inside
+     could never scroll (owner bug: "the three sidebars cannot be swiped"). */
+  grid-template-rows: minmax(0, 1fr);
+  gap: 8px;
+}
+.queue-side { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.queue-title { font-size: .85rem; font-weight: 600; color: var(--text); }
+@media (max-width: 820px) {
+  .upload-grid { display: flex; flex-direction: column; }
+  .upload-left .upload-controls { flex: 0 1 auto; max-height: 30vh; }
+  .drop-card { min-height: 100px; flex: 0 0 auto; }
+  /* The status column must own a usable share of the screen: with the old
+     40vh controls it was squeezed to ~215px, Completed+Errors split that in
+     half and their BODIES ended up 0px tall - nothing to swipe at all (the
+     owner's "sidebars cannot be swiped" bug). */
+  .status-col { flex: 1 1 auto; min-height: 240px; }
+  /* Phone: the Uploading card gets its own full-width track (owner bug:
+     "just a very less width status bar"), Completed+Errors share the lower
+     one. Each track keeps a real minimum, and the side scrolls as a whole so
+     a section header can never eat its body's space. */
+  #queue {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(120px, 1.15fr) minmax(150px, 1fr);
+  }
+  .queue-side { overflow-y: auto; overscroll-behavior: contain; }
+  .queue-side .queue-section { flex: 0 0 auto; }
+  .queue-side .queue-section > .queue-body { max-height: 38vh; }
+}
+@media (max-width: 560px) {
+  /* The file name always keeps its own line - never squeezed away by the
+     size/arrow/cancel buttons (owner bug: "no name"). */
+  .upload-item > .row { flex-wrap: wrap; row-gap: 4px; }
+  .upload-item .name { flex: 1 1 100%; }
+  .upload-item > .row > button, .upload-item > .row > a { margin-left: auto; }
+}
+
+/* the three status cards: each owns a share of the height and scrolls
+   itself; the border colour marks the category (owner's reference image) */
+.queue-section {
+  flex: 1 1 0; min-height: 0;
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg-2); padding: 6px 10px; overflow: hidden;
+}
+.queue-section.is-uploading { border-color: rgba(109, 140, 255, .5); }
+.queue-section.is-done { border-color: rgba(34, 197, 139, .5); background: rgba(34, 197, 139, .045); }
+.queue-section.is-errors { border-color: rgba(255, 92, 114, .5); background: rgba(255, 92, 114, .045); }
+.queue-section.is-done > .row > .btn.ghost { color: var(--accent-2); border-color: rgba(34, 197, 139, .4); }
+.queue-section.is-errors > .row > .btn.ghost { color: var(--danger); border-color: rgba(255, 92, 114, .4); }
+.queue-section.folded { flex: 0 0 auto; }
+.queue-section > .row { flex: 0 0 auto; }
+.queue-section > .queue-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  margin-top: 6px; padding-right: 2px;
+  /* long rows: one full-width name+size line per file, scrolling inside */
+  display: flex; flex-direction: column; gap: 6px;
+}
+.queue-section .upload-item { margin-bottom: 0; }
+/* a folder in the queue: collapsible header with its COMBINED progress,
+   the folder's own videos listed underneath (owner rule, 2026-10-31) */
+.qgroup { display: flex; flex-direction: column; gap: 4px; }
+.qgroup-head {
+  display: flex; align-items: center; gap: 6px; width: 100%;
+  background: var(--bg-3); border: 1px solid var(--line); border-radius: 7px;
+  padding: 5px 8px; color: var(--text); cursor: pointer;
+  font-size: .82rem; text-align: left; position: relative; overflow: hidden;
+}
+.qgroup-head:hover { border-color: var(--accent); }
+/* the folder NAME ROW is itself the combined progress bar (owner, 2026-10-31) */
+.qgroup-head .qfill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0; z-index: 0;
+  background: rgba(34, 197, 139, .42); transition: width .2s;
+}
+.qgroup-head .qgroup-caret,
+.qgroup-head .qgroup-name,
+.qgroup-head .qgroup-count,
+.qgroup-head .qgroup-pct { position: relative; z-index: 1; }
+.qgroup-caret { color: var(--muted); flex: 0 0 auto; }
+.qgroup-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.qgroup-count { flex: 0 0 auto; font-size: .75rem; }
+.qgroup-pct { flex: 0 0 auto; font-size: .75rem; min-width: 30px; text-align: right; }
+/* Rows NEVER shrink: .upload-item clips its own fill (overflow:hidden), which
+   in a flex column gives it an automatic minimum height of 0 - so with many
+   videos every row squeezed down to ~18px instead of the box scrolling
+   (owner bug, 2026-10-31: "fixed, not scrollable, very less space when many
+   videos upload"). The body scrolls; the rows keep their full height. */
+.queue-section > .queue-body > * { flex: 0 0 auto; }
+
+/* small round info tip used instead of long muted paragraphs */
+.info-tip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%; cursor: help;
+  border: 1px solid var(--line); color: var(--muted);
+  font-size: .72rem; font-style: normal; user-select: none; flex: 0 0 auto;
+  transition: color .15s, border-color .15s;
+}
+.info-tip:hover, .info-tip:focus { color: var(--accent); border-color: var(--accent); }
+/* info tip popover - shown on click/tap for touch devices */
+.info-popover {
+  position: absolute; z-index: 60; max-width: 260px;
+  background: var(--bg-3); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; font-size: .78rem; color: var(--muted);
+  line-height: 1.45; box-shadow: 0 6px 20px rgba(0,0,0,.4);
+}
+.info-popover::before {
+  content: ''; position: absolute; top: -5px; left: 20px;
+  border: 5px solid transparent; border-bottom-color: var(--line);
+}
+
+/* Very short viewports: every column still bounds itself - the page itself
+   never scrolls, expanded or folded (owner rule). */
+body[data-page="upload"] .upload-grid,
+body[data-page="guest"] .upload-grid { min-height: 0; }
+
+/* Owner announcement banner (Settings -> Site identity): one line above the
+   header, set from the database so it needs no deploy. */
+.site-announcement {
+  background: var(--accent); color: #10131c;
+  font-size: .86rem; font-weight: 600; line-height: 1.4;
+}
+.site-announcement .wrap { padding: 7px 16px; }
+
+/* Video page: the in-page player and the server chooser (owner, 2026-11-27) */
+.player-box { position: relative; background: #000; border-radius: 10px; overflow: hidden; min-height: 240px; }
+.player-video { width: 100%; max-height: 72vh; display: block; background: #000; }
+.player-frame { width: 100%; height: min(62vh, 560px); border: 0; display: block; background: #000; }
+.source-pick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+.link-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid rgba(128, 128, 128, .25); }
+.link-url { flex: 1 1 220px; font-size: .75rem; word-break: break-all; }
+
+/* Upload page: the servers every file is copied to (owner, 2026-11-27) */
+.server-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.server-item { display: flex; align-items: baseline; gap: 6px; padding: 4px 8px; border: 1px solid rgba(128, 128, 128, .3); border-radius: 8px; font-size: .8rem; }
+.server-name { font-weight: 600; }

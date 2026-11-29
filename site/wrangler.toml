@@ -1,0 +1,20 @@
+# Cloudflare Pages project configuration for "Album Library".
+# `pages_build_output_dir` is what makes `wrangler pages dev` / `wrangler pages deploy`
+# read this file and pick up the D1 binding below.
+
+name = "album-library"
+compatibility_date = "2026-10-01"
+pages_build_output_dir = "public"
+
+# Created by `npm run db:create`. The id is not a secret; it only points at this project's database.
+[[d1_databases]]
+binding = "DB"
+database_name = "album-library"
+database_id = "eb3a466b-12b6-4f91-898a-787431669ac0"
+
+[vars]
+# Public, non-secret configuration. Secrets live in Pages secrets / .dev.vars.
+SITE_NAME = "Album Library"
+PROVIDER_UPLOAD_URL = "https://www.anonmp4api.xyz/upload"
+PROVIDER_DOCS_URL = "https://anonmp4.to/api-docs"
+MIXDROP_EMAIL = "navalplay69@gmail.com"

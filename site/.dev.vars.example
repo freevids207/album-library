@@ -1,0 +1,10 @@
+# Copy to `.dev.vars` (git-ignored) for local `wrangler pages dev`.
+# Names only here - never put real values in a file that is committed.
+# The real values are written by `npm run owner:apply -- --local`.
+PASSWORD_VAULT_KEY=
+SESSION_SECRET=
+PROVIDER_SECRET_KEY=
+# Optional: the cold store (rarely opened videos parked in Turso).
+# Leave empty and the site behaves exactly as before. See START-HERE / AGENTS.md.
+TURSO_DATABASE_URL=
+TURSO_AUTH_TOKEN=

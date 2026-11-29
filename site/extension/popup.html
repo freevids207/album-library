@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Album Library Player</title>
+    <style>
+      body {
+        width: 320px; margin: 0; padding: 12px;
+        background: #16161a; color: #e6e6e6;
+        font: 13px/1.45 system-ui, sans-serif;
+      }
+      h1 { font-size: 14px; margin: 0 0 8px; }
+      .badge {
+        display: inline-block; padding: 2px 8px; border-radius: 10px;
+        font-size: 11px; font-weight: 600;
+      }
+      .ok { background: #12451f; color: #7ee2a8; }
+      .bad { background: #4a1416; color: #ffb3ad; }
+      .muted { color: #9a9a9a; font-size: 12px; }
+      button {
+        background: #2a2a2e; color: #eee; border: 1px solid #444;
+        border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+        margin-top: 8px;
+      }
+      button:hover { border-color: #666; }
+      #queue { margin-top: 10px; max-height: 180px; overflow-y: auto; font-size: 12px; }
+      .qrow { display: flex; gap: 6px; padding: 2px 0; align-items: center; }
+      .qrow span:last-child { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: #58a6ff; flex: none; }
+      .dot.done { background: #3fb950; } .dot.error { background: #f85149; }
+      .dot.queued { background: #666; }
+      hr { border: 0; border-top: 1px solid #2a2a2e; margin: 10px 0; }
+    </style>
+  </head>
+  <body>
+    <h1>Album Library Player <span class="muted">(local test) <span id="ver"></span></span></h1>
+    <div>
+      Provider session: <span id="sess" class="badge bad">checking…</span>
+    </div>
+    <div class="muted" id="sessNote">The cookie bridge injects it into embed frames.</div>
+    <button id="resync">Re-sync cookie bridge</button>
+    <button id="prime">Prime session</button>
+    <hr />
+    <div><strong>Download queue</strong> <span class="muted">(first come, first served)</span></div>
+    <div id="queue">Queue idle.</div>
+    <button id="clear">Clear finished</button>
+    <button id="testpage">Open test page</button>
+    <div class="muted" id="ver" style="margin-top:8px"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>

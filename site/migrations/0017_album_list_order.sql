@@ -1,0 +1,11 @@
+-- 0017_album_list_order.sql - D1 rows-read quota fix (2026-10-31).
+--
+-- The album page's file list runs
+--   ORDER BY v.created_at DESC, v.id DESC  (default sort, every page load)
+-- but idx_videos_album only covers (album_id, created_at), so SQLite sorts
+-- the folder's ENTIRE contents in a temp B-tree on every page and every
+-- re-fetch (measured with EXPLAIN QUERY PLAN: "USE TEMP B-TREE FOR LAST TERM
+-- OF ORDER BY"; ~900 rows read per run, 1.2M rows read/day - 20% of the free
+-- daily budget). This index serves the full ORDER BY, so only the requested
+-- page is read.
+CREATE INDEX idx_videos_album_order ON videos(album_id, created_at DESC, id DESC);

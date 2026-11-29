@@ -1,0 +1,12 @@
+owner-private/
+.dev.vars
+.wrangler/
+node_modules/
+backups/
+*.log
+.DS_Store
+.env
+.env.local
+.phase0-tmp/
+.probe/
+/freebuff-sites-build/
